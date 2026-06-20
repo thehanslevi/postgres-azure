@@ -307,7 +307,7 @@ cat >> $patroniCfg <<-EOF
 	  parameters:
 	    archive_mode: "on"
 	    wal_level: hot_standby
-	    archive_command: mkdir -r ../wal_archive && test ! -f ../wal_archive/%f && cp %cp ../wal_archive/%f
+	    archive_command: mkdir -p ../wal_archive && test ! -f ../wal_archive/%f && cp %p ../wal_archive/%f
 	    max_wal_senders: 10
 	    wal_keep_segments: 8
 	    archive_timeout: 1800s
